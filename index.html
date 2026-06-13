@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grande Boutique Mode & Accessoires</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: sans-serif; background: #f4f6f9; padding: 15px; }
+        
+        header { text-align: center; padding: 25px 15px; background: #075E54; color: white; border-radius: 12px; margin-bottom: 25px; }
+        header h1 { font-size: 1.6rem; }
+        header p { font-size: 0.9rem; opacity: 0.9; margin-top: 5px; }
+        
+        /* Catégories de la boutique */
+        .section-titre { font-size: 1.2rem; color: #333; margin: 25px 0 15px 0; padding-left: 5px; border-left: 4px solid #128C7E; }
+        
+        /* Grille pour aligner les produits proprement */
+        .liste-produits { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+        
+        .carte-produit { background: white; padding: 12px; border-radius: 10px; box-shadow: 0 3px 6px rgba(0,0,0,0.08); text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+        .carte-produit img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; background: #e1e1e1; }
+        .carte-produit h3 { font-size: 0.95rem; margin: 10px 0 5px 0; color: #444; text-align: left; }
+        .prix { font-size: 1.1rem; color: #128C7E; font-weight: bold; text-align: left; margin-bottom: 12px; }
+        
+        /* Bouton vert WhatsApp */
+        .btn-commander { display: block; background: #25D366; color: white; padding: 10px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 0.85rem; border: none; width: 100%; cursor: pointer; }
+        .btn-commander:active { background: #128C7E; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ma Boutique Mode Express</h1>
+        <p>Commandez vos articles préférés directement sur WhatsApp !</p>
+    </header>
+
+    <!-- SECTION CHAUSSURES -->
+    <div class="section-titre">👟 Chaussures</div>
+    <div class="liste-produits">
+        <div class="carte-produit">
+            <img src="https://unsplash.com" alt="Basket Homme">
+            <h3>Baskets Sport Homme</h3>
+            <p class="prix">15 000 FCFA</p>
+            <button class="btn-commander" onclick="commander('Baskets Sport Homme', '25 000 FCFA')">Commander</button>
+        </div>
+        <div class="carte-produit">
+            <img src="https://unsplash.com" alt="Talons Femme">
+            <h3>Chaussures à Talons</h3>
+            <p class="prix">10 000 FCFA</p>
+            <button class="btn-commander" onclick="commander('Chaussures à Talons', '18 000 FCFA')">Commander</button>
+        </div>
+    </div>
+
+    <!-- SECTION HABITS / VÊTEMENTS -->
+    <div class="section-titre">👕 Vêtements (Hommes & Femmes)</div>
+    <div class="liste-produits">
+        <div class="carte-produit">
+            <img src="https://unsplash.com" alt="T-Shirt Homme">
+            <h3>T-Shirt Coton Noir</h3>
+            <p class="prix">8 000 FCFA</p>
+            <button class="btn-commander" onclick="commander('T-Shirt Coton Noir', '8 000 FCFA')">Commander</button>
+        </div>
+        <div class="carte-produit">
+            <img src="https://unsplash.com" alt="Robe Femme">
+            <h3>Robe de Soirée Élégante</h3>
+            <p class="prix">9 000 FCFA</p>
+            <button class="btn-commander" onclick="commander('Robe de Soirée Élégante', '30 000 FCFA')">Commander</button>
+        </div>
+    </div>
+
+    <!-- SECTION SACS -->
+    <div class="section-titre">👜 Sacs & Accessoires</div>
+    <div class="liste-produits">
+        <div class="carte-produit">
+            <img src="https://unsplash.com" alt="Sac à main">
+            <h3>Sac à Main Femme Luxe</h3>
+            <p class="prix">5 000 FCFA</p>
+            <button class="btn-commander" onclick="commander('Sac à Main Femme Luxe', '20 000 FCFA')">Commander</button>
+        </div>
+        <div class="carte-produit">
+            <img src="https://unsplash.com" alt="Sac à dos">
+            <h3>Sac à Dos Voyage / PC</h3>
+            <p class="prix">10 000 FCFA</p>
+            <button class="btn-commander" onclick="commander('Sac à Dos Voyage / PC', '15 000 FCFA')">Commander</button>
+        </div>
+    </div>
+
+    <script>
+        function commander(nom, prix) {
+            var telephone = "2290140150447"; 
+            
+            var message = "Bonjour, je viens de voir votre catalogue.\n\n" +
+                          "Je souhaite commander cet article :\n" +
+                          "🛍️ *Article :* " + nom + "\n" +
+                          "💰 *Prix :* " + prix + "\n\n" +
+                          "Est-il toujours disponible en stock ?";
+            
+            var messageEncode = encodeURIComponent(message);
+            var lienWhatsApp = "https://wa.me" + telephone + "?text=" + messageEncode;
+            
+            window.open(lienWhatsApp, '_blank');
+        }
+    </script>
+
+</body>
+</html>
